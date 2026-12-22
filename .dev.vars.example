@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `npx wrangler dev` on your computer. .dev.vars is not committed.
+# With DEV_USER set, the API skips Cloudflare Access and saves progress as this user.
+# Never put DEV_USER in wrangler.jsonc or in the Cloudflare dashboard.
+DEV_USER=you@example.com

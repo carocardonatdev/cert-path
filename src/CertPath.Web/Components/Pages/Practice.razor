@@ -1,0 +1,94 @@
+@page "/certs/{Slug}/practice"
+@inject CertCatalog Catalog
+@inject NavigationManager Navigation
+@inject IOptions<SiteOptions> Site
+
+@if (_cert is { } cert)
+{
+  var questions = Catalog.QuestionsOf(cert).ToList();
+  <PageTitle>Practice | @cert.Code | @Site.Value.Name</PageTitle>
+  <p class="back"><a href="certs/@cert.Slug/">@cert.Code: @cert.Title</a></p>
+
+  <div class="practice-app" data-practice="@cert.Slug">
+    <header class="page-header">
+      <h1>Practice @cert.Code</h1>
+      <p>@questions.Count questions. Choose how you want to practice.</p>
+    </header>
+
+    @if (questions.Count == 0)
+    {
+      <p class="note">There are no questions for this certification yet. Add them to <code>content/certs/@cert.Slug/questions.md</code>.</p>
+    }
+    else
+    {
+      <form class="setup" data-setup>
+        <fieldset class="modes">
+          <legend>Mode</legend>
+          <label class="mode"><input type="radio" name="mode" value="practice" checked /> <span><strong>Practice</strong> See if you were right after each question, with the explanation.</span></label>
+          <label class="mode" id="exam"><input type="radio" name="mode" value="exam" /> <span><strong>Exam</strong> Timed, no feedback until the end, scored out of 1000 (pass @cert.PassingScore).</span></label>
+          <label class="mode"><input type="radio" name="mode" value="mistakes" /> <span><strong>Review mistakes</strong> Only the questions you got wrong last time (<span data-mistake-count>0</span>).</span></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Skill areas</legend>
+          <div class="domain-checks">
+            @foreach (var domain in Catalog.DomainsOf(cert))
+            {
+              var count = questions.Count(q => q.DomainSlug == domain.Slug);
+              <label><input type="checkbox" name="domain" value="@domain.Slug" checked disabled="@(count == 0)" /> @domain.Title <span>@count</span></label>
+            }
+            @if (questions.Any(q => q.DomainSlug.Length == 0))
+            {
+              <label><input type="checkbox" name="domain" value="" checked /> Not classified yet <span>@questions.Count(q => q.DomainSlug.Length == 0)</span></label>
+            }
+          </div>
+        </fieldset>
+
+        @if (Catalog.SetsOf(cert).Count() > 1)
+        {
+          <fieldset>
+            <legend>Question sources</legend>
+            <div class="domain-checks">
+              @foreach (var set in Catalog.SetsOf(cert))
+              {
+                <label title="@set.Description"><input type="checkbox" name="set" value="@set.Slug" checked /> @set.Title <span>@questions.Count(q => q.Set == set.Slug)</span></label>
+              }
+            </div>
+          </fieldset>
+        }
+
+        <div class="setup-numbers">
+          <label>Questions <input type="number" name="count" min="1" max="@questions.Count" value="@Math.Min(cert.ExamQuestions, questions.Count)" /></label>
+          <label data-exam-only>Minutes <input type="number" name="minutes" min="5" max="300" value="@cert.ExamMinutes" /></label>
+          <label class="check"><input type="checkbox" name="shuffle" checked /> Random order</label>
+        </div>
+
+        <p class="actions"><button class="button" type="submit">Start</button></p>
+        <p class="note" data-setup-note></p>
+      </form>
+
+      <section class="runner" data-runner hidden aria-live="polite"></section>
+      <section class="results" data-results hidden></section>
+
+      <section data-history-section>
+        <h2 class="section-title">Exam history</h2>
+        <ol class="history" data-history></ol>
+      </section>
+    }
+  </div>
+}
+
+@code {
+  [Parameter] public string Slug { get; set; } = "";
+
+  private Cert? _cert;
+
+  protected override void OnParametersSet()
+  {
+    _cert = Catalog.FindCert(Slug);
+    if (_cert is null)
+    {
+      Navigation.NotFound();
+    }
+  }
+}

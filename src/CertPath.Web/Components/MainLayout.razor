@@ -1,0 +1,26 @@
+@inherits LayoutComponentBase
+@inject IOptions<SiteOptions> Site
+@inject CertCatalog Catalog
+
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="">@Site.Value.Name</a>
+    <nav aria-label="Main">
+      @foreach (var cert in Catalog.Certs)
+      {
+        <a href="certs/@cert.Slug/">@cert.Code</a>
+      }
+      <a href="progress/">Progress</a>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap" tabindex="-1">
+  @Body
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Personal study notes. Not affiliated with Microsoft or GitHub. Always check the official study guide.</p>
+    <p data-sync-status role="status">Progress is saved in this browser.</p>
+  </div>
+</footer>

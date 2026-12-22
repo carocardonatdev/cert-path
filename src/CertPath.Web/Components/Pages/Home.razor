@@ -1,0 +1,28 @@
+@page "/"
+@inject CertCatalog Catalog
+@inject IOptions<SiteOptions> Site
+
+<PageTitle>@Site.Value.Name</PageTitle>
+<HeadContent><meta name="description" content="@Site.Value.Description" /></HeadContent>
+
+<section class="hero">
+  <h1>Cert Path</h1>
+  <p>Study each exam by its official skill areas, check what you know, then practice with timed exams.</p>
+</section>
+
+<ul class="cert-grid">
+  @foreach (var cert in Catalog.Certs)
+  {
+    var questions = Catalog.QuestionsOf(cert).Count();
+    <li>
+      <a class="cert-card" href="certs/@cert.Slug/">
+        <Icon Name="@cert.Icon" Class="tile" />
+        <span class="cert-code">@cert.Code</span>
+        <span class="cert-title">@cert.Title</span>
+        <span class="cert-summary">@cert.Summary</span>
+        <span class="cert-meta">@Catalog.DomainsOf(cert).Count() skill areas · @Catalog.Topics.Count(t => t.Domain.Cert == cert) topics · @questions questions</span>
+        <span class="cert-progress" data-cert-progress="@cert.Slug" data-total="@questions"></span>
+      </a>
+    </li>
+  }
+</ul>

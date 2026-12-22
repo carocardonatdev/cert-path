@@ -1,0 +1,31 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "cert-path",
+  "compatibility_date": "2026-12-01",
+  // The Worker answers /api/*; every other path is a static file from dist/.
+  "main": "worker/index.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Create it once with: npx wrangler d1 create cert-path   (or in the dashboard: Storage & Databases > D1)
+  // then paste its database_id here. See docs/PROJECT-NOTES.md > "Progress database".
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cert-path",
+      "database_id": "7195decf-e475-435f-a179-b43f3a4b9c51",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // From Zero Trust > Access > Applications > cert-path: the team domain and the Application Audience (AUD) tag.
+    // These are not secrets. While they are empty the site keeps progress in the browser only.
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": "",
+    // Optional extra check, comma separated. Access already decides who can sign in.
+    "ALLOWED_EMAILS": ""
+  }
+}

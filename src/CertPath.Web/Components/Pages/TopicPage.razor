@@ -1,0 +1,59 @@
+@page "/certs/{CertSlug}/{DomainSlug}/{Slug}"
+@inject CertCatalog Catalog
+@inject NavigationManager Navigation
+@inject IOptions<SiteOptions> Site
+
+@if (_topic is { } topic)
+{
+  var (previous, next) = Catalog.Neighbours(topic);
+  <PageTitle>@topic.Title | @topic.Domain.Cert.Code | @Site.Value.Name</PageTitle>
+
+  <p class="back"><a href="certs/@topic.Domain.Cert.Slug/#@topic.Domain.Slug">@topic.Domain.Cert.Code · @topic.Domain.Title</a></p>
+  <article class="topic" data-topic-page="@topic.Id">
+    <header class="page-header">
+      <p class="meta"><span class="pill">@topic.Domain.Weight</span></p>
+      <h1>@topic.Title</h1>
+      <p>@topic.Summary</p>
+      @if (topic.Module.Length > 0)
+      {
+        <p class="source">Microsoft Learn module: @if (topic.ModuleUrl.Length > 0) { <a href="@topic.ModuleUrl">@topic.Module</a> } else { @topic.Module }</p>
+      }
+    </header>
+    <Markdown Text="@topic.Body" />
+    <section class="finish">
+      <p data-topic-status>Finished the notes and the knowledge check?</p>
+      <p class="actions">
+        <button class="button" type="button" data-topic-done>Mark as studied</button>
+        <a class="button button-quiet" href="certs/@topic.Domain.Cert.Slug/practice/?domain=@topic.Domain.Slug">Practice this skill area</a>
+      </p>
+    </section>
+  </article>
+
+  <nav class="neighbours" aria-label="Other topics">
+    @if (previous is not null)
+    {
+      <a rel="prev" href="certs/@previous.Id/"><span>Previous</span> @previous.Title</a>
+    }
+    @if (next is not null)
+    {
+      <a rel="next" href="certs/@next.Id/"><span>Next</span> @next.Title</a>
+    }
+  </nav>
+}
+
+@code {
+  [Parameter] public string CertSlug { get; set; } = "";
+  [Parameter] public string DomainSlug { get; set; } = "";
+  [Parameter] public string Slug { get; set; } = "";
+
+  private Topic? _topic;
+
+  protected override void OnParametersSet()
+  {
+    _topic = Catalog.FindTopic(CertSlug, DomainSlug, Slug);
+    if (_topic is null)
+    {
+      Navigation.NotFound();
+    }
+  }
+}

@@ -1,0 +1,35 @@
+@page "/progress"
+@inject CertCatalog Catalog
+@inject IOptions<SiteOptions> Site
+
+<PageTitle>Progress | @Site.Value.Name</PageTitle>
+
+<header class="page-header">
+  <h1>Progress</h1>
+  <p>Stored in this browser only. Export it to move it to another device.</p>
+</header>
+
+@foreach (var cert in Catalog.Certs)
+{
+  <section class="progress-cert" data-cert-stats="@cert.Slug" data-total="@Catalog.QuestionsOf(cert).Count()">
+    <h2 class="section-title">@cert.Code: @cert.Title</h2>
+    <div class="stats">
+      <div><span class="stat" data-stat="seen">0</span><span>questions answered</span></div>
+      <div><span class="stat" data-stat="accuracy">–</span><span>right on the last try</span></div>
+      <div><span class="stat" data-stat="best">–</span><span>best exam score</span></div>
+      <div><span class="stat" data-stat="topics">0 / @Catalog.Topics.Count(t => t.Domain.Cert == cert)</span><span>topics studied</span></div>
+    </div>
+  </section>
+}
+
+<section>
+  <h2 class="section-title">Move your progress</h2>
+  <p data-sync-status role="status">Progress is saved in this browser.</p>
+  <p class="actions">
+    <button class="button button-quiet" type="button" data-upload-local data-server-only hidden>Add this browser's progress to my account</button>
+    <a class="button button-quiet" href="api/export" data-server-only hidden>Download full backup</a>
+    <button class="button button-quiet" type="button" data-export>Export progress</button>
+    <label class="button button-quiet">Import progress <input type="file" accept="application/json" data-import hidden /></label>
+  </p>
+  <p data-import-status role="status"></p>
+</section>

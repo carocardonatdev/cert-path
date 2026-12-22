@@ -1,0 +1,92 @@
+@page "/certs/{Slug}"
+@inject CertCatalog Catalog
+@inject NavigationManager Navigation
+@inject IOptions<SiteOptions> Site
+
+@if (_cert is { } cert)
+{
+  var questions = Catalog.QuestionsOf(cert).ToList();
+  <PageTitle>@cert.Code: @cert.Title | @Site.Value.Name</PageTitle>
+
+  <header class="page-header">
+    <Icon Name="@cert.Icon" Class="tile" />
+    <p class="meta"><span class="pill">@cert.Code</span>@if (cert.SkillsDate.Length > 0) { <span>Skills measured as of @cert.SkillsDate</span> }</p>
+    <h1>@cert.Title</h1>
+    <p>@cert.Summary</p>
+    <p class="actions">
+      <a class="button" href="certs/@cert.Slug/practice/#exam">Take a practice exam</a>
+      <a class="button button-quiet" href="certs/@cert.Slug/practice/">Practice by skill area</a>
+      @if (cert.StudyGuideUrl.Length > 0)
+      {
+        <a class="button button-quiet" href="@cert.StudyGuideUrl">Official study guide</a>
+      }
+    </p>
+  </header>
+
+  <section class="stats" aria-label="Your progress" data-cert-stats="@cert.Slug" data-total="@questions.Count">
+    <div><span class="stat" data-stat="seen">0 / @questions.Count</span><span>questions answered</span></div>
+    <div><span class="stat" data-stat="accuracy">–</span><span>right on the last try</span></div>
+    <div><span class="stat" data-stat="best">–</span><span>best exam score (pass @cert.PassingScore)</span></div>
+    <div><span class="stat" data-stat="mistakes">0</span><span>to review</span></div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Skill areas</h2>
+    <ol class="domain-list">
+      @foreach (var domain in Catalog.DomainsOf(cert))
+      {
+        var count = questions.Count(q => q.DomainSlug == domain.Slug);
+        <li id="@domain.Slug">
+          <div class="domain-head">
+            <h3>@domain.Title</h3>
+            <span class="pill">@domain.Weight</span>
+          </div>
+          @if (domain.Body.Trim().Length > 0)
+          {
+            <Markdown Text="@domain.Body" />
+          }
+          <ul class="topic-list">
+            @foreach (var topic in Catalog.TopicsOf(domain))
+            {
+              <li data-topic="@topic.Id"><a href="certs/@topic.Id/">@topic.Title</a><span>@topic.Summary</span>@if (topic.Module.Length > 0) { <span class="module">Module: @topic.Module</span> }</li>
+            }
+          </ul>
+          <p class="domain-foot">
+            @if (count > 0)
+            {
+              <a href="certs/@cert.Slug/practice/?domain=@domain.Slug">Practice @count @(count == 1 ? "question" : "questions")</a>
+              <span data-domain-score="@domain.Slug"></span>
+            }
+            else
+            {
+              <span>No practice questions yet</span>
+            }
+          </p>
+        </li>
+      }
+    </ol>
+  </section>
+
+  @if (cert.Body.Trim().Length > 0)
+  {
+    <section>
+      <h2 class="section-title">About the exam</h2>
+      <Markdown Text="@cert.Body" />
+    </section>
+  }
+}
+
+@code {
+  [Parameter] public string Slug { get; set; } = "";
+
+  private Cert? _cert;
+
+  protected override void OnParametersSet()
+  {
+    _cert = Catalog.FindCert(Slug);
+    if (_cert is null)
+    {
+      Navigation.NotFound();
+    }
+  }
+}
