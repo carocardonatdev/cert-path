@@ -23,9 +23,8 @@
   "vars": {
     // From Zero Trust > Access > Applications > cert-path: the team domain and the Application Audience (AUD) tag.
     // These are not secrets. While they are empty the site keeps progress in the browser only.
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": "",
-    // Optional extra check, comma separated. Access already decides who can sign in.
-    "ALLOWED_EMAILS": ""
+    "ACCESS_TEAM_DOMAIN": "https://bitter-sunset-c752.cloudflareaccess.com",
+	"ACCESS_AUD": "db4c74fef4b390bac38de484ce778630581e0a9078dbd1a8dc35bbe5942a65fb",
+	"ALLOWED_EMAILS": "carocardonatirado@gmail.com"
   }
 }
