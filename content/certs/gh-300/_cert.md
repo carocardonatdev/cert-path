@@ -54,6 +54,83 @@ Every module of the two official learning paths has a topic here. Study in this 
 
 **Study guide only** (no single module): [Validate and operate AI tools](certs/gh-300/responsible-ai/validate-and-operate/) and [Context crafting and custom instructions](certs/gh-300/prompt-engineering/context-and-custom-instructions/).
 
+## Exam strategy
+
+From the Microsoft Partner GH-300 prep sessions, checked against the current docs.
+
+**Question types.** Single answer (rule out two options, then compare the last two with the requirement), "choose two or three" (judge each option on its own), drag and drop or ordering (say the process out loud), hot area (find the setting that controls the behaviour), Yes/No series (you usually cannot go back, so decide each one fully) and case studies (read the requirements first and map each question to one).
+
+**Time.** About 1.5 to 2 minutes per question. Flag anything that takes more than 90 seconds and come back to it, keep about 10 minutes at the end, and never leave a question blank: wrong answers cost nothing.
+
+### Read the requirement: keyword cues
+
+| If the question says… | Think of… |
+|---|---|
+| Copilot must not read these files | Content exclusion (repository or organization) |
+| Suggestions must not match public code | Policy "Suggestions matching public code" = Block |
+| Who changed a Copilot setting | Audit log, filter `action:copilot` |
+| Assign seats automatically | Copilot REST API (`selected_users`, `selected_teams`) |
+| Every chat follows our conventions | `.github/copilot-instructions.md` |
+| A reusable prompt for the team | `.github/prompts/*.prompt.md` |
+| You choose the files to change | Copilot Edits (working set) |
+| Implement, run the tests and fix on its own | Agent mode, or the coding agent on GitHub.com |
+| Ask about the whole project | `@workspace` or `#codebase` |
+| Help with a terminal command | `@terminal` |
+| Keep the main agent's context small | Delegate to a sub-agent |
+| Fix a code scanning alert | Copilot Autofix |
+
+### Pairs that are easy to mix up
+
+| Pair | Difference |
+|---|---|
+| Inline, Chat, Edits, agent mode | Completes as you type · explains and answers · edits the files you choose · plans, edits, runs commands and iterates |
+| Content exclusion vs public code filter | What Copilot may read (input) · what Copilot may suggest (output) |
+| Instructions file vs prompt file | Applied to every request · run when you call it |
+| Open tabs, `#file`, `@workspace` | Automatic context · one file you name · the whole project |
+| Zero-, one-, few-shot | No example · one example · several examples |
+| Proxy filter, toxicity filter, post-processing | Stops prompt manipulation · removes harmful content and personal data · checks quality, security and public code matches |
+| Personal setting, org policy, enterprise policy | Your choice · overrides members · overrides organizations |
+| `/sandbox enable` vs `copilot --cloud` (CLI) | Restricted, on your machine · isolated GitHub-hosted sandbox you can resume elsewhere |
+
+### Numbers and facts
+
+- Public code check: the suggestion plus about **150 characters** of surrounding code.
+- Prompts in the editor are discarded after the suggestion; Copilot Chat outside the editor keeps prompts and suggestions **28 days**.
+- A content exclusion change can take up to **30 minutes** to reach an open IDE; reload to apply it now.
+- Content exclusion, policies, the audit log and IP indemnity are **Business and Enterprise** features. Business and Enterprise data is never used for model training.
+- IP indemnity: the exam expects "Suggestions matching public code" set to **Block** (see the note in the contractual protections topic).
+- Audit log events are kept **180 days**; they record admin changes and agent activity, never prompts or suggestions.
+- **Six** responsible AI principles and the **4 Ss** of prompting: Single, Specific, Short, Surround.
+
+### Who can do what
+
+The prep deck says enterprise owners cannot set exclusions directly; GitHub's current content exclusion page lists enterprise owners among those who can configure them.
+
+
+| Role | Can | Cannot |
+|---|---|---|
+| Developer | Editor settings per language, personal public code setting (Free, Pro, Pro+), approve agent and CLI actions | Change settings inherited from the organization, set content exclusions |
+| Repository admin | Content exclusions for their repository | Organization policies or seats |
+| Organization owner | Organization content exclusions, Copilot policies, seats (UI or REST API), audit log, public code policy | Override an enterprise policy |
+| Enterprise owner | Enterprise Copilot policies, enable Copilot for organizations, enterprise content exclusions | Be overridden by an organization |
+
+### Common traps
+
+- A per-developer setting when the scenario needs it **enforced** for everyone: choose the policy.
+- The right feature on the wrong surface: agent mode when you must choose the files, or Chat when the task must run the tests.
+- A real feature that solves another problem: content exclusion offered to stop public code matches, or the reverse.
+- Not a Copilot control: `.gitignore`, a code comment or a prompt instruction presented as a security control.
+- "Ask Copilot if it is correct" is never validation; documentation, tests, scanning and review are.
+- Over-permission: `--allow-all-tools`, merging agent pull requests without review, admin rights for everyone. Scope approvals with `--allow-tool`.
+- The coding agent never merges its own work: it opens a draft pull request that a person reviews.
+- Admin features (policies, exclusions, audit log) offered for individual plans.
+
+### What changed in the August 7, 2026 outline
+
+New or expanded: triggering Copilot from the CLI and agent mode, a full Copilot CLI objective (install, commands, sessions, scripts and files), agent mode vs Edits, MCP, agent sessions and sub-agents, Spaces, Spark, pull request summaries, instructions and prompt files, and troubleshooting content exclusions. The "Microsoft Partner exam prep" question set covers these.
+
+> Notes on the prep decks: they still list `/explain`, `/suggest` and `/revise` as Copilot CLI commands; those belonged to the retired `gh copilot` extension. VS Code removed the built-in Edit mode in mid-2026 (Visual Studio still has Copilot Edits). The decks say content exclusion does not apply in agent mode; GitHub's docs now say IDE agents respect it when they read files through Copilot tools, but it is not a security boundary.
+
 ## How to study with this site
 
 1. Follow the study map: read one topic a day (with its Microsoft Learn module if you like) and do its knowledge check.

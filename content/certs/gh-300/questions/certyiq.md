@@ -129,7 +129,7 @@ How can the concept of fairness be integrated into the process of operating an A
 answer: C
 es: Monitorear el desempeño de la herramienta ayuda a mantener la equidad.
 en: Operating an AI tool fairly means monitoring its results over time, for example across user groups, and correcting unfair outcomes. Accessibility belongs to inclusiveness, and big datasets do not guarantee fairness.
-note: The PDF marks A (accessibility). Accessibility is the inclusiveness principle; the Microsoft Learn module lists monitoring model performance across user segments as a fairness technique, so C is used here.
+note: The PDF marks A (accessibility), and the MightyBS practice bank (question 35) marks B (training free from bias). Accessibility is the inclusiveness principle. The Microsoft Learn module lists both reviewing training data and monitoring model performance across user segments as fairness techniques; C is kept because the question asks about operating the tool. Medium confidence: if the exam offers both, think about whether it asks about building or operating.
 source: CertyIQ GH-300 PDF, question 9 (the PDF marks A)
 
 ## pdf-10
@@ -389,10 +389,11 @@ How can the insights gained from the metrics API be used to improve the developm
 - C. Detailed analysis of GitHub Copilot’s suggestions vs. manual coding.
 - D. Insights on the types of coding languages where GitHub Copilot is most helpful.
 
-answer: C, D
-es: Las métricas comparan sugerencias vs. código manual y muestran lenguajes.
-en: Metrics help compare Copilot-assisted work with manual coding and show the languages and editors where Copilot helps most, so you can target enablement.
-source: CertyIQ GH-300 PDF, question 27
+answer: D
+es: Las métricas muestran el uso por lenguaje (y por editor y modelo), así sabes dónde Copilot ayuda más.
+en: The Copilot usage metrics break usage and accepted suggestions down by language, editor and model, so you can see where Copilot helps most and focus enablement there. They do not compare Copilot with manual coding, debug code or write documentation.
+note: Changed from C, D in December 2026: the usage metrics reference lists breakdowns by language, model and feature, and no comparison with manual coding. The MightyBS practice bank (question 47) also marks only the languages option.
+source: CertyIQ GH-300 PDF, question 27 (the PDF marks C, D)
 
 ## pdf-28
 domain: copilot-features
@@ -449,11 +450,11 @@ If you are working on open source projects, GitHub Copilot Individual can be pai
 - C. Based on the payment method in your user profile
 - D. N/A - Copilot Individual is a free service for all open source projects
 
-answer: D
-es: Los mantenedores de proyectos open source populares obtienen Copilot gratis.
-en: Verified maintainers of popular open source projects (and verified teachers) get Copilot Pro free; students get Copilot Student. It is not free for every open source project.
-note: Only maintainers of popular open source projects qualify. "Individual" is now Copilot Pro.
-source: CertyIQ GH-300 PDF, question 31
+answer: C
+es: Un plan individual se cobra al método de pago de tu cuenta personal. No es gratis para todo proyecto open source.
+en: An individual plan is charged to the payment method on your personal GitHub account. Only verified maintainers of popular open source projects (and verified teachers) get Copilot Pro free, and students get Copilot Student, so D is false. Invoices are for organizations and enterprises.
+note: Changed from D in December 2026: the PDF's own explanation already said Copilot is not free for every open source project, and the MightyBS practice bank (question 26) also marks the payment method. "Individual" is now Copilot Pro.
+source: CertyIQ GH-300 PDF, question 31 (the PDF marks D)
 
 ## pdf-32
 domain: copilot-features
@@ -873,6 +874,7 @@ How does GitHub Copilot utilize chat history to enhance its code completion capa
 answer: D
 es: El historial del chat permite respuestas basadas en prompts anteriores.
 en: Earlier turns of the conversation are part of the context, so Copilot can tailor answers to what you asked before. It is not shared with third parties.
+note: The MightyBS practice bank (question 66) marks "analyzing past chat interactions to identify common programming patterns and errors". GitHub's prompt engineering guide only says Chat uses the history as context for your request, which matches D best. Medium confidence.
 source: CertyIQ GH-300 PDF, question 60
 
 ## pdf-61
@@ -1258,6 +1260,7 @@ How can GitHub Copilot facilitate a smoother learning experience when diving int
 answer: B
 es: Chat te guía en tareas comunes del nuevo lenguaje.
 en: When you learn a new language, Copilot Chat explains concepts and helps with common tasks in that language. There is no /understand command.
+note: The MightyBS practice bank (question 49) treats this as a two-answer question and also accepts C (turning comments into code to learn the syntax), which is true as well. If the exam asks for two, choose B and C.
 source: CertyIQ GH-300 PDF, question 87
 
 ## pdf-88
@@ -1287,7 +1290,7 @@ How can you use GitHub Copilot to get inline suggestions for refactoring your co
 answer: A, C
 es: Usa /fix en el chat inline o la opción de refactorizar del menú contextual.
 en: Inline refactoring suggestions come from inline chat (for example /fix) or the editor's Copilot context menu actions.
-note: Menu names differ by IDE and version (for example Copilot > Refactor or Modify).
+note: Menu names differ by IDE and version (for example Copilot > Refactor or Modify). The MightyBS practice bank (question 91) marks B and C instead (a comment that triggers a suggestion, plus the Refactor menu), arguing that /fix is for problems rather than refactoring. Both pairs include C; low confidence on the second answer.
 source: CertyIQ GH-300 PDF, question 89
 
 ## pdf-90

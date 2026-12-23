@@ -14,7 +14,7 @@ Certifications included:
 
 | Code | Name | Skill areas | Topics |
 |------|------|-------------|--------|
-| GH-300 | GitHub Copilot | 6 | 26 (one or more per Microsoft Learn module), 192 questions |
+| GH-300 | GitHub Copilot | 6 | 26 (one or more per Microsoft Learn module), 242 questions from 4 sources, exam strategy on the cert page |
 | AI-901 | Microsoft Azure AI Fundamentals | 2 | 7 |
 | AI-103 | Developing AI Apps and Agents on Azure | 5 | 31 (one per module; notes pending) |
 | AI-200 | Developing AI Cloud Solutions on Azure | 4 | 28 (one per module; notes pending) |
@@ -51,6 +51,8 @@ content/certs/gh-300/
   questions/                   the question bank, one file per source
     cert-path.md               questions written for this site
     certyiq.md                 questions from another source
+    mightybs.md                another source (only questions not already in certyiq.md)
+    partner-prep.md            knowledge checks from the Microsoft Partner prep decks
   responsible-ai/
     _domain.md                 skill area: title, weight, order
     responsible-ai-principles.md   a topic with notes and a knowledge check
