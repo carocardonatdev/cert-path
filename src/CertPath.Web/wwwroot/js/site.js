@@ -287,10 +287,77 @@ if (topicPage) {
   refreshers.push(show);
 }
 
+// Cert page: tabs, folds and topic progress per skill area -------------------
+
+const tabs = document.querySelector("[data-tabs]");
+if (tabs) {
+  const panels = [...document.querySelectorAll("[data-panel]")];
+  const buttons = [...tabs.querySelectorAll("[data-tab]")];
+  const show = (id, focus) => {
+    const panel = panels.find(p => p.dataset.panel === id) ?? panels[0];
+    panels.forEach(p => { p.hidden = p !== panel; });
+    buttons.forEach(b => {
+      const on = b.dataset.tab === panel.dataset.panel;
+      b.setAttribute("aria-selected", on);
+      b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    });
+    return panel;
+  };
+  // A link to a section, a skill area or a sub-section opens its tab (and its fold).
+  const openHash = () => {
+    const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    const panel = show(target?.closest("[data-panel]")?.dataset.panel ?? "skill-areas");
+    if (target && target !== panel) {
+      target.querySelectorAll("details").forEach((d, i) => { if (i === 0) d.open = true; });
+      target.closest("details")?.setAttribute("open", "");
+      if (target.matches("details")) target.open = true;
+      target.scrollIntoView({ block: "start" });
+    }
+  };
+  tabs.hidden = false;
+  buttons.forEach((b, i) => {
+    b.addEventListener("click", () => {
+      show(b.dataset.tab);
+      history.replaceState(null, "", location.pathname + (b.dataset.tab === "skill-areas" ? "" : `#${b.dataset.tab}`));
+    });
+    b.addEventListener("keydown", e => {
+      const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (step) show(buttons[(i + step + buttons.length) % buttons.length].dataset.tab, true);
+    });
+  });
+  window.addEventListener("hashchange", openHash);
+  openHash();
+}
+
+for (const button of document.querySelectorAll("[data-toggle-folds]")) {
+  const panel = button.closest("[data-panel], section");
+  const folds = () => [...panel.querySelectorAll("details")];
+  const label = () => { button.textContent = folds().every(d => d.open) ? "Collapse all" : "Expand all"; };
+  button.addEventListener("click", () => {
+    const open = !folds().every(d => d.open);
+    folds().forEach(d => { d.open = open; });
+    label();
+  });
+  panel.addEventListener("toggle", label, true);
+}
+
+const markDomains = () => {
+  for (const node of document.querySelectorAll("[data-domain-topics]")) {
+    const slug = node.dataset.domainTopics;
+    const items = [...document.querySelectorAll(`#${CSS.escape(slug)} [data-topic]`)];
+    const done = items.filter(i => state.topics[i.dataset.topic]).length;
+    node.textContent = `${done} / ${items.length} topics studied`;
+    document.querySelector(`[data-domain-bar="${CSS.escape(slug)}"]`)?.style.setProperty("--done", items.length ? done / items.length : 0);
+  }
+};
+refreshers.push(markDomains);
+
 const markTopics = () => {
   for (const item of document.querySelectorAll("[data-topic]")) item.classList.toggle("is-done", !!state.topics[item.dataset.topic]);
 };
 markTopics();
+markDomains();
 refreshers.push(markTopics);
 
 // Stats on the home, certification and progress pages

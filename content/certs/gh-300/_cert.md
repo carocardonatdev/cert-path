@@ -24,7 +24,7 @@ study-guide: https://learn.microsoft.com/en-us/credentials/certifications/resour
 - [Exam sandbox](https://GHCertDemo.starttest.com): try the exam interface before the real exam.
 - [GitHub Copilot documentation](https://docs.github.com/en/copilot)
 
-## Study map: Microsoft Learn modules
+## Study map
 
 Every module of the two official learning paths has a topic here. Study in this order (it follows the learning paths); each topic says which module it comes from.
 
@@ -131,7 +131,7 @@ New or expanded: triggering Copilot from the CLI and agent mode, a full Copilot 
 
 > Notes on the prep decks: they still list `/explain`, `/suggest` and `/revise` as Copilot CLI commands; those belonged to the retired `gh copilot` extension. VS Code removed the built-in Edit mode in mid-2026 (Visual Studio still has Copilot Edits). The decks say content exclusion does not apply in agent mode; GitHub's docs now say IDE agents respect it when they read files through Copilot tools, but it is not a security boundary.
 
-## How to study with this site
+## How to study
 
 1. Follow the study map: read one topic a day (with its Microsoft Learn module if you like) and do its knowledge check.
 2. Practice the questions of that skill area in **Practice** mode.

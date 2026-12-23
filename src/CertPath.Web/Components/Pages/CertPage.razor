@@ -30,48 +30,101 @@
     <div><span class="stat" data-stat="mistakes">0</span><span>to review</span></div>
   </section>
 
-  <section>
-    <h2 class="section-title">Skill areas</h2>
+  var (aboutIntro, aboutSections) = MarkdownSections.Split(cert.Body, 2);
+  <nav class="tabs" role="tablist" aria-label="Sections" data-tabs hidden>
+    <button type="button" role="tab" data-tab="skill-areas">Skill areas</button>
+    @foreach (var about in aboutSections)
+    {
+      <button type="button" role="tab" data-tab="@about.Id">@Inline(about.Title)</button>
+    }
+  </nav>
+
+  <section class="tab-panel" id="skill-areas" data-panel="skill-areas">
+    <div class="panel-head">
+      <h2 class="section-title">Skill areas</h2>
+      <button type="button" class="link-button" data-toggle-folds>Expand all</button>
+    </div>
+    @if (aboutIntro.Length > 0)
+    {
+      <Markdown Text="@aboutIntro" />
+    }
     <ol class="domain-list">
       @foreach (var domain in Catalog.DomainsOf(cert))
       {
         var count = questions.Count(q => q.DomainSlug == domain.Slug);
+        var topics = Catalog.TopicsOf(domain).ToList();
         <li id="@domain.Slug">
-          <div class="domain-head">
-            <h3>@domain.Title</h3>
-            <span class="pill">@domain.Weight</span>
-          </div>
-          @if (domain.Body.Trim().Length > 0)
-          {
-            <Markdown Text="@domain.Body" />
-          }
-          <ul class="topic-list">
-            @foreach (var topic in Catalog.TopicsOf(domain))
-            {
-              <li data-topic="@topic.Id"><a href="certs/@topic.Id/">@topic.Title</a><span>@topic.Summary</span>@if (topic.Module.Length > 0) { <span class="module">Module: @topic.Module</span> }</li>
-            }
-          </ul>
-          <p class="domain-foot">
-            @if (count > 0)
-            {
-              <a href="certs/@cert.Slug/practice/?domain=@domain.Slug">Practice @count @(count == 1 ? "question" : "questions")</a>
-              <span data-domain-score="@domain.Slug"></span>
-            }
-            else
-            {
-              <span>No practice questions yet</span>
-            }
-          </p>
+          <details class="domain-fold">
+            <summary>
+              <span class="domain-head">
+                <span class="domain-title">@domain.Title</span>
+                <span class="pill">@domain.Weight</span>
+              </span>
+              <span class="domain-meta">
+                <span data-domain-topics="@domain.Slug" data-total="@topics.Count">@topics.Count @(topics.Count == 1 ? "topic" : "topics")</span>
+                <span>@count @(count == 1 ? "question" : "questions")</span>
+              </span>
+              <span class="domain-bar" data-domain-bar="@domain.Slug" aria-hidden="true"></span>
+            </summary>
+            <div class="domain-body">
+              @if (domain.Body.Trim().Length > 0)
+              {
+                <Markdown Text="@domain.Body" />
+              }
+              <ul class="topic-list">
+                @foreach (var topic in topics)
+                {
+                  <li data-topic="@topic.Id"><a href="certs/@topic.Id/">@topic.Title</a><span>@topic.Summary</span>@if (topic.Module.Length > 0) { <span class="module">Module: @topic.Module</span> }</li>
+                }
+              </ul>
+              <p class="domain-foot">
+                @if (count > 0)
+                {
+                  <a href="certs/@cert.Slug/practice/?domain=@domain.Slug">Practice @count @(count == 1 ? "question" : "questions")</a>
+                }
+                else
+                {
+                  <span>No practice questions yet</span>
+                }
+              </p>
+            </div>
+          </details>
         </li>
       }
     </ol>
   </section>
 
-  @if (cert.Body.Trim().Length > 0)
+  @foreach (var about in aboutSections)
   {
-    <section>
-      <h2 class="section-title">About the exam</h2>
-      <Markdown Text="@cert.Body" />
+    var (sub, parts) = MarkdownSections.Split(about.Body, 3);
+    <section class="tab-panel" id="@about.Id" data-panel="@about.Id">
+      <div class="panel-head">
+        <h2 class="section-title">@Inline(about.Title)</h2>
+        @if (parts.Count > 1)
+        {
+          <button type="button" class="link-button" data-toggle-folds>Expand all</button>
+        }
+      </div>
+      @if (parts.Count > 1)
+      {
+        @if (sub.Length > 0)
+        {
+          <Markdown Text="@sub" />
+        }
+        <div class="folds">
+          @foreach (var part in parts)
+          {
+            <details class="fold" id="@part.Id">
+              <summary>@Inline(part.Title)</summary>
+              <div class="fold-body"><Markdown Text="@part.Body" /></div>
+            </details>
+          }
+        </div>
+      }
+      else
+      {
+        <Markdown Text="@about.Body" />
+      }
     </section>
   }
 }
@@ -80,6 +133,17 @@
   [Parameter] public string Slug { get; set; } = "";
 
   private Cert? _cert;
+
+  private static MarkupString Inline(string title)
+  {
+    var html = MarkdownRenderer.ToHtml(title).Trim();
+    if (html.StartsWith("<p>") && html.EndsWith("</p>"))
+    {
+      html = html[3..^4];
+    }
+
+    return new MarkupString(html);
+  }
 
   protected override void OnParametersSet()
   {

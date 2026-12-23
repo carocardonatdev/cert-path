@@ -18,7 +18,7 @@ study-guide: https://learn.microsoft.com/en-us/credentials/certifications/resour
 - **Skills measured:** check the study guide for the current version.
 - **Practice exams on this site:** 50 questions and 100 minutes by default. Check the exam page for the real number and time.
 
-## Study map: Microsoft Learn modules
+## Study map
 
 Study in this order (it follows the learning paths). Every module links to its topic, which lists the units and the exam objectives it supports.
 
